@@ -60,7 +60,7 @@ export function TimelinePage() {
             </Helmet>
             <Waiting for={feeds}>
                 <main className="w-full flex flex-col justify-center items-center mb-8 ani-show">
-                    <div className="wauto text-start text-black dark:text-white py-4 text-4xl font-bold">
+                    <div className="reading-list-header wauto text-start text-black dark:text-white py-4 text-4xl font-bold">
                         <p>
                             {t('timeline')}
                         </p>
@@ -83,7 +83,7 @@ export function TimelinePage() {
                             <div className="w-full flex flex-col justify-center items-start my-4">
                                 {feeds[+year]?.map(({ id, title, createdAt }) => (
                                     <FeedItem key={id} id={id.toString()} title={title || t('unlisted')}
-                                              createdAt={new Date(createdAt)}/>
+                                              createdAt={new Date(createdAt)} reading={siteConfig.readingTheme}/>
                                 ))}
                             </div>
                         </div>
@@ -94,7 +94,23 @@ export function TimelinePage() {
     )
 }
 
-export function FeedItem({ id, title, createdAt }: { id: string, title: string, createdAt: Date }) {
+export function FeedItem({ id, title, createdAt, reading = false }: { id: string, title: string, createdAt: Date, reading?: boolean }) {
+    const { i18n } = useTranslation();
+    if (reading) {
+        const hasDate = Number.isFinite(createdAt.getTime());
+        return (
+            <div className="reading-timeline-row">
+                <div>
+                    {hasDate && (
+                        <time dateTime={createdAt.toISOString()}>
+                            {new Intl.DateTimeFormat(i18n.resolvedLanguage, { month: "short", day: "numeric" }).format(createdAt)}
+                        </time>
+                    )}
+                </div>
+                <Link href={`/feed/${id}`}>{title}</Link>
+            </div>
+        );
+    }
     const formatter = new Intl.DateTimeFormat('en-US', { day: '2-digit', month: '2-digit' });
     return (
         <div className="flex flex-row pl-8">

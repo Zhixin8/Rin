@@ -99,8 +99,33 @@ export type FeedCardProps = {
 };
 
 export function FeedCard({ id, title, avatar, draft, listed, top, summary, hashtags, createdAt, updatedAt, preview = false, variant }: FeedCardProps) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const siteConfig = useSiteConfig();
+    if (siteConfig.readingTheme && !preview) {
+        const date = new Date(createdAt);
+        const hasDate = Number.isFinite(date.getTime());
+        return (
+            <article className="reading-post-row">
+                <div>
+                    {hasDate && (
+                        <time dateTime={date.toISOString()}>
+                            {new Intl.DateTimeFormat(i18n.resolvedLanguage, { dateStyle: "medium" }).format(date)}
+                        </time>
+                    )}
+                </div>
+                <div>
+                    <h2><Link href={`/feed/${id}`}>{title}</Link></h2>
+                    {(draft === 1 || listed === 0 || top === 1) && (
+                        <div className="reading-post-status">
+                            {draft === 1 && <span>{t("draft")}</span>}
+                            {listed === 0 && <span>{t("unlisted")}</span>}
+                            {top === 1 && <span>{t("article.top.title")}</span>}
+                        </div>
+                    )}
+                </div>
+            </article>
+        );
+    }
     const activeVariant = normalizeFeedCardVariant(variant ?? siteConfig.feedCardVariant);
     const styles = FEED_CARD_STYLES[activeVariant];
     const body = (

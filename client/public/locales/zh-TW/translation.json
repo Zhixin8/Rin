@@ -394,6 +394,12 @@
     "other": {
       "title": "其他設定"
     },
+    "site_theme": {
+      "title": "網站主題",
+      "description": "選擇訪客看到的部落格版面。",
+      "reading": "極簡閱讀",
+      "classic": "經典 Rin"
+    },
     "personalization": {
       "title": "個人化"
     },

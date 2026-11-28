@@ -394,6 +394,12 @@
     "other": {
       "title": "其他设置"
     },
+    "site_theme": {
+      "title": "站点主题",
+      "description": "选择访客看到的博客版式。",
+      "reading": "极简阅读",
+      "classic": "经典 Rin"
+    },
     "personalization": {
       "title": "个性化"
     },

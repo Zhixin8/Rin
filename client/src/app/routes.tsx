@@ -4,7 +4,7 @@ import type { DefaultParams, PathPattern } from "wouter";
 import { Route, Switch } from "wouter";
 import { AdminLayout } from "../components/admin-layout";
 import Footer from "../components/footer";
-import { Header } from "../components/header";
+import { Header, ReadingHeader } from "../components/header";
 import { Padding } from "../components/padding";
 import { getHeaderLayoutDefinition } from "../components/site-header/layout-registry";
 import { Tips, TipsPage } from "../components/tips";
@@ -157,6 +157,16 @@ function AppRoute({
     <Route path={path}>
       {(params) => {
         const resolvedContent = typeof content === "function" ? content(params) : content;
+        if (siteConfig.readingTheme) {
+          return (
+            <div className="reading-site">
+              <ReadingHeader>{headerComponent}</ReadingHeader>
+              <div className="reading-content">{resolvedContent}</div>
+              <Footer />
+            </div>
+          );
+        }
+
         const layoutDefinition = getHeaderLayoutDefinition(siteConfig.headerLayout);
 
         return layoutDefinition.renderRouteShell({
@@ -209,7 +219,7 @@ function TocRoute({
   const { TOC, cleanup } = useTableOfContents(".toc-content");
 
   return (
-    <AppRoute path={path} headerComponent={TOCHeader({ TOC })} paddingClassName="mx-4">
+    <AppRoute path={path} headerComponent={<TOCHeader TOC={TOC} />} paddingClassName="mx-4">
       {(params) => children(params, TOC, cleanup)}
     </AppRoute>
   );

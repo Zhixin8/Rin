@@ -16,6 +16,7 @@ export const CLIENT_CONFIG_DEFAULTS = new Map(
     "login.enabled": true,
     "site.name": "Rin",
     "site.description": "A lightweight personal blogging system",
+    "site.theme": "reading",
     "site.avatar": "",
     "site.page_size": 5,
   }),

@@ -24,7 +24,7 @@ export function SearchPage({ keyword }: { keyword: string }) {
     const [feeds, setFeeds] = useState<FeedsData>()
     const page = tryInt(1, query.get("page"))
     const limit = tryInt(siteConfig.pageSize, query.get("limit"))
-    const feedListClass = siteConfig.feedLayout === "masonry" ? "wauto columns-1 gap-5 md:columns-2" : "wauto flex flex-col";
+    const feedListClass = !siteConfig.readingTheme && siteConfig.feedLayout === "masonry" ? "wauto columns-1 gap-5 md:columns-2" : "wauto flex flex-col";
     const ref = useRef("")
     function fetchFeeds() {
         if (!keyword) return
@@ -58,7 +58,7 @@ export function SearchPage({ keyword }: { keyword: string }) {
             </Helmet>
             <Waiting for={status === 'idle'}>
                 <main className="w-full flex flex-col justify-center items-center mb-8">
-                    <div className="wauto text-start text-black dark:text-white py-4 text-4xl font-bold">
+                    <div className="reading-list-header wauto text-start text-black dark:text-white py-4 text-4xl font-bold">
                         <p>
                             {t('article.search.title')}
                         </p>
@@ -74,7 +74,7 @@ export function SearchPage({ keyword }: { keyword: string }) {
                                 <FeedCard key={id} id={id} {...feed} />
                             ))}
                         </div>
-                        <div className="wauto flex flex-row items-center mt-4 ani-show">
+                        <div className="reading-pagination wauto flex flex-row items-center mt-4 ani-show">
                             {page > 1 &&
                                 <Link href={`?page=${(page - 1)}&limit=${limit}`}
                                     className={`text-sm font-normal rounded-full px-4 py-2 text-white bg-theme`}>

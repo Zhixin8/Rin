@@ -180,13 +180,13 @@ export function FeedPage({ id, TOC, clean }: { id: string, TOC: () => JSX.Elemen
         )}
         {feed && !error && (
           <>
-            <div className="xl:w-64" />
+            {!siteConfig.readingTheme && <div className="xl:w-64" />}
             <main className="wauto">
               <article
-                className="rounded-2xl bg-w m-2 px-6 py-4"
+                className="reading-article rounded-2xl bg-w m-2 px-6 py-4"
                 aria-label={feed.title ?? "Unnamed"}
               >
-                <div className="flex justify-between">
+                <div className="reading-article-header flex justify-between">
                   <div>
                     <div className="mt-1 mb-1 flex gap-1">
                       <p
@@ -221,13 +221,13 @@ export function FeedPage({ id, TOC, clean }: { id: string, TOC: () => JSX.Elemen
                       </span>
                     </p>}
                     <div className="flex flex-row items-center">
-                      <h1 className="text-2xl font-bold t-primary break-all">
+                      <h1 className="reading-article-title text-2xl font-bold t-primary break-all">
                         {feed.title}
                       </h1>
                       <div className="flex-1 w-0" />
                     </div>
                   </div>
-                  <div className="pt-2">
+                  <div className="shrink-0 pt-2">
                     {profile?.permission && (
                       <div className="flex gap-2">
                         <button
@@ -290,29 +290,30 @@ export function FeedPage({ id, TOC, clean }: { id: string, TOC: () => JSX.Elemen
                     </div>
                   )}
                   <div className="flex flex-row items-center">
-                    <img
-                      src={feed.user.avatar || "/avatar.png"}
-                      className="w-8 h-8 rounded-full"
-                    />
-                    <div className="ml-2">
-                      <span className="text-gray-400 text-sm cursor-default">
-                        {feed.user.username}
-                      </span>
-                    </div>
+                    {(feed.user.avatar || !siteConfig.readingTheme) && (
+                      <img
+                        src={feed.user.avatar || "/avatar.png"}
+                        alt=""
+                        className="mr-2 h-8 w-8 rounded-full"
+                      />
+                    )}
+                    <span className="reading-author text-gray-400 text-sm cursor-default">
+                      {feed.user.username}
+                    </span>
                   </div>
                 </div>
               </article>
               <AdjacentSection id={id} setError={setError} />
               {feed && <Comments id={`${feed.id}`} />}
-              <div className="h-16" />
+              {!siteConfig.readingTheme && <div className="h-16" />}
             </main>
-            <div className="w-80 hidden lg:block relative">
-              <div
-                className={`start-0 end-0 top-[5.5rem] sticky`}
-              >
-                <TOC />
+            {!siteConfig.readingTheme && (
+              <div className="w-80 hidden lg:block relative">
+                <div className="start-0 end-0 top-[5.5rem] sticky">
+                  <TOC />
+                </div>
               </div>
-            </div>
+            )}
           </>
         )}
       </div>
@@ -324,11 +325,15 @@ export function FeedPage({ id, TOC, clean }: { id: string, TOC: () => JSX.Elemen
 
 export function TOCHeader({ TOC }: { TOC: () => JSX.Element }) {
   const [isOpened, setIsOpened] = useState(false);
+  const { t } = useTranslation();
+  const { readingTheme } = useSiteConfig();
 
   return (
-    <div className="shrink-0 lg:hidden">
+    <div className={readingTheme ? "shrink-0" : "shrink-0 lg:hidden"}>
       <button
         onClick={() => setIsOpened(true)}
+        aria-label={t("index.title")}
+        title={t("index.title")}
         className="w-10 h-10 rounded-full flex flex-row items-center justify-center"
       >
         <i className="ri-menu-2-line text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 ri-lg md:ri-sm md:t-secondary"></i>
@@ -405,7 +410,7 @@ function CommentInput({
       });
   }
   return (
-    <div className="w-full rounded-2xl bg-w t-primary p-6 items-end flex flex-col">
+    <div className="reading-comment-form w-full rounded-2xl bg-w t-primary p-6 items-end flex flex-col">
       <div className="flex flex-col w-full items-start mb-4">
         <label htmlFor="comment">{t("comment.title")}</label>
       </div>
@@ -424,7 +429,7 @@ function CommentInput({
           {t("comment.submit")}
         </button>
       </>      ) : (
-        <div className="flex flex-row w-full items-center justify-center space-x-2 py-12">
+        <div className="reading-comment-login flex flex-row w-full items-center justify-center space-x-2 py-12">
           <button
             className="mt-2 bg-theme text-white px-4 py-2 rounded-full"
             onClick={() => setLocation('/login')}
@@ -478,7 +483,7 @@ function Comments({ id }: { id: string }) {
   return (
     <>
       {config.getBoolean('comment.enabled') &&
-        <div className="m-2 flex flex-col justify-center items-center">
+        <div className="reading-comments m-2 flex flex-col justify-center items-center">
           <CommentInput id={id} onRefresh={loadComments} />
           {error && (
             <>

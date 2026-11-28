@@ -394,6 +394,12 @@
     "other": {
       "title": "Other Settings"
     },
+    "site_theme": {
+      "title": "Site theme",
+      "description": "Choose the layout visitors see on your blog.",
+      "reading": "Reading",
+      "classic": "Classic Rin"
+    },
     "personalization": {
       "title": "Personalization"
     },

@@ -17,6 +17,21 @@ export function useAppBootstrap() {
   const [config, setConfig] = useState<ConfigWrapper>(new ConfigWrapper({}, new Map()));
 
   useEffect(() => {
+    function syncSavedConfig(event: Event) {
+      if (event instanceof StorageEvent && (event.storageArea !== sessionStorage || event.key !== "config")) {
+        return;
+      }
+      const savedConfig = sessionStorage.getItem("config");
+      if (savedConfig) {
+        setConfig(new ConfigWrapper(JSON.parse(savedConfig), defaultClientConfig));
+      }
+    }
+
+    window.addEventListener("storage", syncSavedConfig);
+    return () => window.removeEventListener("storage", syncSavedConfig);
+  }, []);
+
+  useEffect(() => {
     applyViewportScaling();
 
     if (initializedRef.current) {

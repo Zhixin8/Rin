@@ -4,6 +4,33 @@ import { Padding } from "./padding";
 import { useSiteConfig } from "../hooks/useSiteConfig";
 import { getHeaderLayoutDefinition } from "./site-header/layout-registry";
 import { normalizeHeaderBehavior, normalizeHeaderLayout } from "./site-header/layout-options";
+import { BrandLink, HeaderActions, NavBar } from "./site-header";
+
+export function ReadingHeader({ children }: { children?: React.ReactNode }) {
+  const profile = useContext(ProfileContext);
+  const siteConfig = useSiteConfig();
+
+  return (
+    <header className="reading-header">
+      <BrandLink
+        siteConfig={siteConfig}
+        className="reading-brand"
+        showAvatar={false}
+        titleClassName="reading-brand-title"
+        descriptionClassName="reading-brand-description"
+      />
+      <div className="reading-header-tools">
+        <nav className="reading-nav">
+          <NavBar menu />
+        </nav>
+        <div className="flex shrink-0 items-center">
+          {children}
+          <HeaderActions profile={profile} plain className="flex items-center gap-1" />
+        </div>
+      </div>
+    </header>
+  );
+}
 
 export function Header({ children }: { children?: React.ReactNode }) {
   const profile = useContext(ProfileContext);
@@ -56,6 +83,7 @@ export function Header({ children }: { children?: React.ReactNode }) {
     return () => {
       resizeObserver.disconnect();
       window.removeEventListener("resize", setHeaderScrollOffset);
+      root.style.removeProperty("--header-scroll-offset");
     };
   }, [headerBehavior, headerLayout]);
 

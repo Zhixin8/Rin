@@ -8,6 +8,7 @@ export const SITE_CONFIG_KEYS = {
     headerBehavior: "header.behavior",
     name: "site.name",
     description: "site.description",
+    theme: "site.theme",
     avatar: "site.avatar",
     pageSize: "site.page_size",
     feedLayout: "feed.layout",
@@ -30,6 +31,7 @@ export function useSiteConfig() {
     return {
         name: config.get<string>(SITE_CONFIG_KEYS.name) || "Rin",
         description: config.get<string>(SITE_CONFIG_KEYS.description) || "",
+        readingTheme: config.get<string>(SITE_CONFIG_KEYS.theme) !== "classic",
         avatar: config.get<string>(SITE_CONFIG_KEYS.avatar) || "",
         pageSize: Number.isFinite(parsedPageSize) ? parsedPageSize : 5,
         headerBehavior: config.get<string>(SITE_CONFIG_KEYS.headerBehavior) || "fixed",

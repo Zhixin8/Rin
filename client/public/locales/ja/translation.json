@@ -385,6 +385,12 @@
     "other": {
       "title": "その他の設定"
     },
+    "site_theme": {
+      "title": "サイトテーマ",
+      "description": "訪問者に表示されるブログのレイアウトを選択します。",
+      "reading": "シンプルな読書",
+      "classic": "クラシック Rin"
+    },
     "personalization": {
       "title": "パーソナライズ"
     },

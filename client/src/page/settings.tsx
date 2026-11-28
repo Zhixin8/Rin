@@ -98,6 +98,7 @@ export function Settings() {
   const aiValue = useMemo(() => buildAIConfigDraftValue(draft, hasStoredAiApiKey), [draft, hasStoredAiApiKey]);
   const hasUnsavedChanges = !areSettingsDraftsEqual(draft, initialDraft);
   const themeColorValue = normalizeThemeColor(String(clientConfig.get("theme.color") ?? "#fc466b"));
+  const readingTheme = clientConfig.get("site.theme") !== "classic";
   const feedLayoutValue = normalizeFeedLayout(String(clientConfig.get("feed.layout") ?? "list"));
   const feedCardVariantValue = normalizeFeedCardVariant(String(clientConfig.get("feed.card_variant") ?? "default"));
   const previewSiteName = String(clientConfig.get("site.name") ?? clientConfig.default("site.name") ?? "Rin");
@@ -234,91 +235,43 @@ export function Settings() {
               <SettingsCardRow
                 header={
                   <SettingsCardHeader
-                    title={t("settings.header_layout.title")}
-                    description={t("settings.header_layout.desc")}
+                    title={t("settings.site_theme.title")}
+                    description={t("settings.site_theme.description")}
                   />
                 }
                 action={
                   <SearchableSelect
-                    value={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic"))}
-                    onChange={(value) => {
-                      setConfigValue("client", "header.layout", value);
-                    }}
-                    options={HEADER_LAYOUT_OPTIONS.map((value) => ({
+                    value={readingTheme ? "reading" : "classic"}
+                    onChange={(value) => setConfigValue("client", "site.theme", value)}
+                    options={["reading", "classic"].map((value) => ({
                       value,
-                      label: t(`settings.header_layout.options.${value}`),
+                      label: t(`settings.site_theme.${value}`),
                     }))}
-                    placeholder={t("settings.header_layout.title")}
+                    placeholder={t("settings.site_theme.title")}
                     emptyLabel={t("no_more")}
                     searchable={false}
                   />
                 }
               />
-              <SettingsCardBody>
-                <div className="grid gap-3 md:grid-cols-2">
-                  {HEADER_LAYOUT_OPTIONS.map((value) => (
-                    <HeaderLayoutPreview
-                      key={value}
-                      data={{
-                        avatar: previewSiteAvatar,
-                        name: previewSiteName,
-                        themeColor: themeColorValue,
-                      }}
-                      layout={value}
-                      selected={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic")) === value}
-                      title={t(`settings.header_layout.options.${value}`)}
-                      description={t(`settings.header_layout.preview.${value}`)}
-                      onClick={() => {
+              <div hidden={readingTheme} className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
+                <SettingsCardRow
+                  header={
+                    <SettingsCardHeader
+                      title={t("settings.header_layout.title")}
+                      description={t("settings.header_layout.desc")}
+                    />
+                  }
+                  action={
+                    <SearchableSelect
+                      value={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic"))}
+                      onChange={(value) => {
                         setConfigValue("client", "header.layout", value);
                       }}
-                    />
-                  ))}
-                </div>
-              </SettingsCardBody>
-              <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
-                <SettingsCardRow
-                  header={
-                    <SettingsCardHeader
-                      title={t("settings.feed_layout.title")}
-                      description={t("settings.feed_layout.desc")}
-                    />
-                  }
-                  action={
-                    <SearchableSelect
-                      value={feedLayoutValue}
-                      onChange={(value) => {
-                        setConfigValue("client", "feed.layout", value);
-                      }}
-                      options={FEED_LAYOUT_OPTIONS.map((value) => ({
+                      options={HEADER_LAYOUT_OPTIONS.map((value) => ({
                         value,
-                        label: t(`settings.feed_layout.options.${value}`),
+                        label: t(`settings.header_layout.options.${value}`),
                       }))}
-                      placeholder={t("settings.feed_layout.title")}
-                      emptyLabel={t("no_more")}
-                      searchable={false}
-                    />
-                  }
-                />
-              </div>
-              <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
-                <SettingsCardRow
-                  header={
-                    <SettingsCardHeader
-                      title={t("settings.feed_card.title")}
-                      description={t("settings.feed_card.desc")}
-                    />
-                  }
-                  action={
-                    <SearchableSelect
-                      value={feedCardVariantValue}
-                      onChange={(value) => {
-                        setConfigValue("client", "feed.card_variant", value);
-                      }}
-                      options={FEED_CARD_VARIANTS.map((value) => ({
-                        value,
-                        label: t(`settings.feed_card.options.${value}`),
-                      }))}
-                      placeholder={t("settings.feed_card.title")}
+                      placeholder={t("settings.header_layout.title")}
                       emptyLabel={t("no_more")}
                       searchable={false}
                     />
@@ -326,20 +279,91 @@ export function Settings() {
                 />
                 <SettingsCardBody>
                   <div className="grid gap-3 md:grid-cols-2">
-                    {FEED_CARD_VARIANTS.map((value) => (
-                      <FeedCardPreview
+                    {HEADER_LAYOUT_OPTIONS.map((value) => (
+                      <HeaderLayoutPreview
                         key={value}
-                        variant={value}
-                        selected={feedCardVariantValue === value}
-                        title={t(`settings.feed_card.options.${value}`)}
-                        description={t(`settings.feed_card.preview.${value}`)}
+                        data={{
+                          avatar: previewSiteAvatar,
+                          name: previewSiteName,
+                          themeColor: themeColorValue,
+                        }}
+                        layout={value}
+                        selected={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic")) === value}
+                        title={t(`settings.header_layout.options.${value}`)}
+                        description={t(`settings.header_layout.preview.${value}`)}
                         onClick={() => {
-                          setConfigValue("client", "feed.card_variant", value);
+                          setConfigValue("client", "header.layout", value);
                         }}
                       />
                     ))}
                   </div>
                 </SettingsCardBody>
+                <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
+                  <SettingsCardRow
+                    header={
+                      <SettingsCardHeader
+                        title={t("settings.feed_layout.title")}
+                        description={t("settings.feed_layout.desc")}
+                      />
+                    }
+                    action={
+                      <SearchableSelect
+                        value={feedLayoutValue}
+                        onChange={(value) => {
+                          setConfigValue("client", "feed.layout", value);
+                        }}
+                        options={FEED_LAYOUT_OPTIONS.map((value) => ({
+                          value,
+                          label: t(`settings.feed_layout.options.${value}`),
+                        }))}
+                        placeholder={t("settings.feed_layout.title")}
+                        emptyLabel={t("no_more")}
+                        searchable={false}
+                      />
+                    }
+                  />
+                </div>
+                <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
+                  <SettingsCardRow
+                    header={
+                      <SettingsCardHeader
+                        title={t("settings.feed_card.title")}
+                        description={t("settings.feed_card.desc")}
+                      />
+                    }
+                    action={
+                      <SearchableSelect
+                        value={feedCardVariantValue}
+                        onChange={(value) => {
+                          setConfigValue("client", "feed.card_variant", value);
+                        }}
+                        options={FEED_CARD_VARIANTS.map((value) => ({
+                          value,
+                          label: t(`settings.feed_card.options.${value}`),
+                        }))}
+                        placeholder={t("settings.feed_card.title")}
+                        emptyLabel={t("no_more")}
+                        searchable={false}
+                      />
+                    }
+                  />
+                  <SettingsCardBody>
+                    <div className="grid gap-3 md:grid-cols-2">
+                      {FEED_CARD_VARIANTS.map((value) => (
+                        <FeedCardPreview
+                          key={value}
+                          variant={value}
+                          selected={feedCardVariantValue === value}
+                          title={t(`settings.feed_card.options.${value}`)}
+                          description={t(`settings.feed_card.preview.${value}`)}
+                          onClick={() => {
+                            setConfigValue("client", "feed.card_variant", value);
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </SettingsCardBody>
+                </div>
               </div>
               <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
                 <SettingsCardRow
@@ -396,7 +420,7 @@ export function Settings() {
                   </div>
                 </SettingsCardBody>
               </div>
-              <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
+              <div hidden={readingTheme} className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
                 <SettingsCardRow
                   header={
                     <SettingsCardHeader

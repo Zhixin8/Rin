@@ -38,7 +38,7 @@ export function HashtagPage({ name }: { name: string }) {
     const siteConfig = useSiteConfig();
     const [status, setStatus] = useState<'loading' | 'idle'>('idle')
     const [hashtag, setHashtag] = useState<FeedsData>()
-    const feedListClass = siteConfig.feedLayout === "masonry" ? "wauto columns-1 gap-5 md:columns-2" : "wauto flex flex-col";
+    const feedListClass = !siteConfig.readingTheme && siteConfig.feedLayout === "masonry" ? "wauto columns-1 gap-5 md:columns-2" : "wauto flex flex-col";
     const ref = useRef("")
     function fetchFeeds() {
         const nameDecoded = decodeURI(name)
@@ -67,7 +67,7 @@ export function HashtagPage({ name }: { name: string }) {
             </Helmet>
             <Waiting for={hashtag || status === 'idle'}>
                 <main className="w-full flex flex-col justify-center items-center mb-8">
-                    <div className="wauto text-start text-black dark:text-white py-4 text-4xl font-bold">
+                    <div className="reading-list-header wauto text-start text-black dark:text-white py-4 text-4xl font-bold">
                         <p>
                             {hashtag?.name}
                         </p>
